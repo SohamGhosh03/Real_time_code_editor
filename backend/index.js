@@ -8,8 +8,7 @@ const app = express();
 
 const server = http.createServer(app);
 
-
-const url = `https://render-hosting-se2b.onrender.com`;
+const url = `http://localhost:5174/`;
 const interval = 30000;
 
 function reloadWebsite() {
@@ -84,7 +83,6 @@ io.on("connection", (socket) => {
     io.to(roomId).emit("languageUpdate", language);
   });
 
-
   socket.on("compileCode", async ({ code, roomId, language, version }) => {
     try {
       if (rooms.has(roomId)) {
@@ -104,10 +102,11 @@ io.on("connection", (socket) => {
       }
     } catch (error) {
       console.error(`Compilation error: ${error.message}`);
-      io.to(roomId).emit("codeResponse", { run: { output: "Compilation failed. Please try again." } });
+      io.to(roomId).emit("codeResponse", {
+        run: { output: "Compilation failed. Please try again." },
+      });
     }
   });
-  
 
   socket.on("disconnect", () => {
     if (currentRoom && currentUser) {
